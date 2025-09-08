@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suraj Nishad - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif;}
+    body {background:linear-gradient(to right,#0f2027,#203a43,#2c5364); color:#fff; scroll-behavior:smooth;}
+
+    /* Header/Navbar */
+    header {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:15px 30px; background:rgba(0,0,0,0.7);
+      position:sticky; top:0; z-index:999;
+    }
+    header h1 {color:#00ffff; font-weight:700;}
+    nav {display:flex;}
+    nav a {margin:0 10px; text-decoration:none; color:#ccc; transition:.3s;}
+    nav a:hover {color:#fff;}
+    .menu-toggle {display:none; font-size:24px; cursor:pointer; color:#00ffff;}
+
+    @media(max-width:768px){
+      nav {
+        display:none; flex-direction:column; background:#000a;
+        position:absolute; top:60px; right:0; width:200px; padding:15px;
+      }
+      nav a {margin:10px 0; display:block;}
+      nav.active {display:flex;}
+      .menu-toggle {display:block;}
+    }
+
+    section {padding:60px 40px;}
+    .hero {text-align:center; padding-top:80px;}
+    .hero h2 {font-size:2.5rem; background:linear-gradient(to right,#00c6ff,#0072ff);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:fadeIn 1.5s ease;}
+    .hero p {margin-top:10px; font-size:1.1rem; color:#ccc;}
+    @keyframes fadeIn {from{opacity:0; transform:translateY(30px);} to{opacity:1; transform:translateY(0);}}
+
+    .skill-container {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;}
+    .skill {background:rgba(255,255,255,0.05); padding:20px; border-radius:12px;}
+    .bar {background:#333; border-radius:30px; margin-top:10px; overflow:hidden;}
+    .bar-fill {height:10px; background:#00ffff; border-radius:30px; width:0; animation:fillBar 2s forwards;}
+    @keyframes fillBar {to{width:var(--percent);}}
+
+    .courses {display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px;}
+    .course-card {
+      background:rgba(255,255,255,0.07); border-radius:10px; padding:20px;
+      transition:.3s; cursor:pointer;
+    }
+    .course-card:hover {transform:scale(1.03); background:rgba(255,255,255,0.1);}
+    .course-card h4 {margin-bottom:10px; color:#00ffff;}
+    .course-card p {font-size:14px; color:#ccc;}
+
+    form {max-width:600px; margin:auto; background:rgba(255,255,255,0.05); padding:20px; border-radius:10px;}
+    form input,form textarea {width:100%; padding:10px; margin:10px 0; border:none; border-radius:5px;}
+    form button {background:#00c6ff; color:#fff; border:none; padding:10px 20px; border-radius:5px; cursor:pointer;}
+    form button:hover {background:#0072ff;}
+
+    .footer {text-align:center; padding:30px; background:#000000aa;}
+    .footer a {color:#aaa; margin:0 8px; font-size:20px; transition:.3s;}
+    .footer a:hover {color:#00ffff;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Suraj Nishad</h1>
+    <i class="fas fa-bars menu-toggle" onclick="toggleMenu()"></i>
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#courses">Courses</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h2>Hi, I'm Suraj Nishad</h2>
+    <p>Software Engineer | Graphics Designer | Web Developer | Digital Trainer</p>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I create innovative solutions that work seamlessly across platforms. I’m passionate about user-centered design, cutting-edge technologies, and teaching digital skills to others.</p>
+  </section>
+
+  <section id="skills">
+    <h2>My Skills</h2>
+    <div class="skill-container">
+      <div class="skill"><h3>Software Engineer</h3><div class="bar"><div class="bar-fill" style="--percent:90%;"></div></div></div>
+      <div class="skill"><h3>Graphics Designer</h3><div class="bar"><div class="bar-fill" style="--percent:85%;"></div></div></div>
+      <div class="skill"><h3>Web Developer</h3><div class="bar"><div class="bar-fill" style="--percent:88%;"></div></div></div>
+      <div class="skill"><h3>Digital Trainer</h3><div class="bar"><div class="bar-fill" style="--percent:80%;"></div></div></div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <h2>Courses I Provide</h2>
+    <div class="courses">
+      <div class="course-card" onclick="alert('Course: Artificial Intelligence')"><h4>Artificial Intelligence</h4><p>Learn AI fundamentals, machine learning, and real-time AI projects.</p></div>
+      <div class="course-card" onclick="alert('Course: HTML, CSS & JavaScript')"><h4>HTML, CSS & JavaScript</h4><p>Master the building blocks of websites with interactive projects.</p></div>
+      <div class="course-card" onclick="alert('Course: Basic Computer')"><h4>Basic Computer</h4><p>Perfect for beginners to learn computer basics and daily usage.</p></div>
+      <div class="course-card" onclick="alert('Course: DCA')"><h4>DCA</h4><p>Diploma in Computer Applications covering Office, Internet & more.</p></div>
+      <div class="course-card" onclick="alert('Course: Tally + GST')"><h4>Tally + GST</h4><p>Learn accounting with Tally and updated GST concepts.</p></div>
+      <div class="course-card" onclick="alert('Course: Computer Network')"><h4>Computer Network</h4><p>Understand how computers communicate and network protocols.</p></div>
+      <div class="course-card" onclick="alert('Course: MS-Office')"><h4>MS-Office</h4><p>Complete training on Word, Excel, PowerPoint, and more.</p></div>
+      <div class="course-card" onclick="alert('Course: Digital Marketing')"><h4>Digital Marketing</h4><p>SEO, social media marketing, and online advertising explained.</p></div>
+      <div class="course-card" onclick="alert('Course: QA Engineer')"><h4>QA Engineer</h4><p>Learn quality assurance, testing methods, and tools used in QA.</p></div>
+      <div class="course-card" onclick="alert('Course: DTP')"><h4>DTP</h4><p>Desktop publishing for brochures, banners, and design work.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form action="https://formsubmit.co/surajshani506@gmail.com" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p style="text-align:center; margin-top:15px;">
+      Email: <a href="mailto:surajshani506@gmail.com" style="color:#00ffff;">surajshani506@gmail.com</a><br>
+      Phone: <a href="tel:+917525892065" style="color:#00ffff;">+91 75258 92065</a>
+    </p>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://wa.me/917525892065" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://t.me/yourusername" target="_blank"><i class="fab fa-telegram"></i></a>
+    </div>
+    <p style="margin-top:10px; color:#aaa;">&copy; 2025 Suraj Nishad. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById("navMenu").classList.toggle("active");
+    }
+  </script>
+</body>
+</html>
